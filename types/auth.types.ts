@@ -17,3 +17,7 @@ export type AuthRes = {
   user: User
   accessToken: string
 }
+
+export type UserForm = Omit<User, 'id'> & {
+  password?: string
+}
