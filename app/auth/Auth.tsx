@@ -17,7 +17,7 @@ export const Auth = () => {
     register,
     reset,
     handleSubmit,
-    formState: { isValid }
+    formState: { errors }
   } = useForm<AuthForm>({
     mode: 'onChange'
   })
@@ -58,20 +58,51 @@ export const Auth = () => {
         </div>
 
         <div className='space-y-5'>
-          <Field
-            label='Email:'
-            type='email'
-            autoComplete='email'
-            placeholder='example@mail.ru'
-            {...register('email')}
-          />
-          <Field
-            label='Password:'
-            type='password'
-            autoComplete='current-password'
-            placeholder='***************'
-            {...register('password')}
-          />
+          <div className='relative'>
+            <Field
+              label='Email:'
+              type='email'
+              autoComplete='email'
+              placeholder='example@mail.ru'
+              state={errors.email ? 'error' : undefined}
+              aria-invalid={!!errors.email}
+              {...register('email', {
+                required: 'Введите email',
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: 'Введите корректный email'
+                }
+              })}
+            />
+
+            {errors.email && (
+              <p className='text-sm text-rose-400 absolute left-0 -bottom-6'>
+                {errors.email.message}
+              </p>
+            )}
+          </div>
+
+          <div className='relative'>
+            <Field
+              label='Password:'
+              type='password'
+              autoComplete='current-password'
+              placeholder='***************'
+              {...register('password', {
+                required: 'Введите пароль',
+                minLength: {
+                  value: 8,
+                  message: 'Пароль должен содержать не менее 8 символов'
+                }
+              })}
+            />
+
+            {errors.password && (
+              <p className='text-sm text-rose-400 absolute left-0 -bottom-6'>
+                {errors.password.message}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className='mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2'>

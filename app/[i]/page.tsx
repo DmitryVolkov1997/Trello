@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Statictics } from './Statictics'
 
 export const metadata: Metadata = {
   title: 'Dashboard',
@@ -6,5 +7,9 @@ export const metadata: Metadata = {
 }
 
 export default function DashboardPage() {
-  return <main>DashboardPage</main>
+  return (
+    <main>
+      <Statictics />
+    </main>
+  )
 }

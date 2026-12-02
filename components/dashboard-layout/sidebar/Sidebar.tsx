@@ -2,6 +2,7 @@ import { PAGES } from '@/config/pages-routes'
 import { LayoutDashboard, Plus, Settings } from 'lucide-react'
 import Link from 'next/link'
 import { links } from './links.data'
+import { LogoutButton } from './LogoutButton'
 
 export const Sidebar = () => {
   return (
@@ -47,6 +48,8 @@ export const Sidebar = () => {
         <Settings size={18} strokeWidth={1.8} />
         Настройки
       </Link>
+
+      <LogoutButton />
     </aside>
   )
 }

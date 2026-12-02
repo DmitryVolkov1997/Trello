@@ -1,11 +1,19 @@
 import { axiosWithAuth } from '@/api/interceptors'
-import { UserForm } from '@/types/auth.types'
+import { User, UserForm } from '@/types/auth.types'
+
+type ProfileRes = {
+  user: User
+  statistics: {
+    label: string
+    value: string
+  }[]
+}
 
 class UserService {
   private BASE_URL = 'user/profile'
 
   async getProfile() {
-    const res = await axiosWithAuth.get(this.BASE_URL)
+    const res = await axiosWithAuth.get<ProfileRes>(this.BASE_URL)
 
     return res.data
   }
